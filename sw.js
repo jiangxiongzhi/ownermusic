@@ -1,5 +1,5 @@
-const CACHE = 'owner-music-shell-126';
-const SHELL = ["./index.html","./assets/index-CGoFfF-K.css","./assets/index-LNf1BtZh.js"];
+const CACHE = 'owner-music-shell-127';
+const SHELL = ["./index.html","./assets/index-uztqjFI6.css","./assets/index-Bz5Z5N-g.js"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
