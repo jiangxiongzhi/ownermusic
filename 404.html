@@ -3,6 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      // 与 src/home-screen.ts 同一规则，并且必须在模块加载前挂上。
+      // 小米浏览器每次打开都会问「添加到桌面」，取消 beforeinstallprompt 才能不弹。
+      ;(function () {
+        var key = 'owner-music-home-screen'
+        var fromHome =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          navigator.standalone === true
+        function mark() {
+          try {
+            localStorage.setItem(key, '1')
+          } catch (e) {}
+        }
+        function marked() {
+          if (fromHome) return true
+          try {
+            return localStorage.getItem(key) === '1'
+          } catch (e) {
+            return false
+          }
+        }
+        if (fromHome) mark()
+        window.addEventListener('appinstalled', mark)
+        window.addEventListener('beforeinstallprompt', function (event) {
+          if (marked()) {
+            event.preventDefault()
+            return
+          }
+          var choice = event.userChoice
+          if (choice && typeof choice.then === 'function') {
+            choice.then(function (result) {
+              if (result && result.outcome === 'accepted') mark()
+            })
+          }
+        })
+      })()
+    </script>
     <meta name="referrer" content="no-referrer" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Owner 音乐" />
@@ -10,7 +48,7 @@
     <link rel="icon" href="/ownermusic/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="manifest" href="/ownermusic/manifest.webmanifest" />
     <title>Owner 音乐</title>
-    <script type="module" crossorigin src="/ownermusic/assets/index-BSArHAHd.js"></script>
+    <script type="module" crossorigin src="/ownermusic/assets/index-CUTbaSfS.js"></script>
     <link rel="stylesheet" crossorigin href="/ownermusic/assets/index-B0WBm299.css">
   </head>
   <body>
